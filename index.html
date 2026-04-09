@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Créatif – Studio Myriam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --panel: #121216;
+      --panel-2: #17171c;
+      --text: #f4efe7;
+      --muted: #a29b90;
+      --gold: #caa24d;
+      --gold-soft: rgba(202, 162, 77, 0.16);
+      --line: rgba(202, 162, 77, 0.18);
+      --line-strong: rgba(202, 162, 77, 0.4);
+      --shadow: 0 18px 60px rgba(0,0,0,0.35);
+      --radius: 24px;
+      --radius-sm: 16px;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at top right, rgba(202,162,77,0.08), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(202,162,77,0.05), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    img, video { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button, input, textarea, select { font: inherit; }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 92px 0;
+      position: relative;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .eyebrow::after {
+      content: "";
+      width: 44px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+
+    .title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 0.95;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .title em { color: var(--gold); font-style: italic; }
+
+    .lead {
+      color: var(--muted);
+      max-width: 640px;
+      line-height: 1.75;
+      font-size: 0.98rem;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(11,11,13,0.74);
+      border-bottom: 1px solid rgba(202,162,77,0.08);
+    }
+    .nav-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 20px;
+    }
+    .logo {
+      font-family: var(--font-display);
+      color: var(--gold);
+      font-size: 1.55rem;
+      letter-spacing: 0.04em;
+      font-weight: 500;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      transition: 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .hero {
+      min-height: calc(100vh - 74px);
+      display: grid;
+      align-items: center;
+      padding: 48px 0 40px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 34px;
+      align-items: stretch;
+    }
+    .hero-copy,
+    .hero-panel {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+    }
+    .hero-copy {
+      padding: clamp(28px, 5vw, 58px);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-copy::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(202,162,77,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(202,162,77,0.05) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 75%);
+      pointer-events: none;
+    }
+    .hero-copy > * { position: relative; z-index: 1; }
+    .hero-topline {
+      font-family: var(--font-mono);
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 11px;
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 0.9;
+      font-size: clamp(3.2rem, 8vw, 6.8rem);
+      margin-bottom: 22px;
+    }
+    .hero-title em {
+      color: var(--gold);
+      font-style: italic;
+      display: block;
+    }
+    .hero-text {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 580px;
+      margin-bottom: 30px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .btn {
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      transition: 0.25s ease;
+      cursor: pointer;
+    }
+    .btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      color: #111;
+      filter: brightness(1.05);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 14px;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      background: rgba(255,255,255,0.02);
+    }
+    .stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--gold);
+      font-weight: 500;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat span {
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .hero-panel {
+      padding: 22px;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+    .hero-media {
+      min-height: 420px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: linear-gradient(140deg, #18161a, #111216);
+      position: relative;
+    }
+    .hero-media .empty {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 22px;
+      color: var(--muted);
+    }
+    .hero-media .empty span {
+      display: inline-block;
+      border: 1px dashed var(--line-strong);
+      border-radius: 18px;
+      padding: 18px 22px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      line-height: 1.8;
+    }
+    .hero-panel-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      display: grid;
+      gap: 8px;
+      background: rgba(255,255,255,0.02);
+    }
+    .hero-panel-card small {
+      font-family: var(--font-mono);
+      color: var(--gold);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 10px;
+    }
+    .hero-panel-card p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .about-media,
+    .about-copy {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .about-media-box {
+      aspect-ratio: 4 / 5;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      position: relative;
+      background: linear-gradient(135deg, #16151a, #0f1014);
+    }
+    .about-media-box .placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      background-image:
+        linear-gradient(rgba(202,162,77,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(202,162,77,0.04) 1px, transparent 1px);
+      background-size: 34px 34px;
+    }
+    .about-media-box .placeholder span {
+      border: 1px dashed var(--line-strong);
+      border-radius: 18px;
+      padding: 18px 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      line-height: 1.8;
+      background: rgba(0,0,0,0.2);
+    }
+    .about-copy p {
+      color: var(--muted);
+      line-height: 1.85;
+      margin-top: 16px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 26px 0 30px;
+    }
+    .tag {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
+    }
+    .team-list {
+      display: grid;
+      gap: 12px;
+    }
+    .team-item {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .team-item b {
+      font-family: var(--font-mono);
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+    }
+    .team-item span:last-child {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .portfolio-toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .chip.active,
+    .chip:hover {
+      color: var(--gold);
+      border-color: var(--line-strong);
+      background: var(--gold-soft);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .card {
+      grid-column: span 4;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      box-shadow: var(--shadow);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 430px;
+    }
+    .card.wide { grid-column: span 8; }
+    .card.tall { min-height: 520px; }
+    .card-head {
+      padding: 18px 18px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      color: var(--gold);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: rgba(0,0,0,0.2);
+    }
+    .edit-card-btn {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 12px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transition: 0.25s ease;
+    }
+    .edit-card-btn:hover { color: var(--gold); border-color: var(--line-strong); }
+
+    .media-box {
+      margin: 14px 18px 16px;
+      min-height: 260px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at top left, rgba(202,162,77,0.08), transparent 35%),
+        linear-gradient(145deg, #18161b, #101116);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .media-box img,
+    .media-box video {
+      width: 100%;
+      height: 100%;
+    }
+
+    .uploaded-image-contain {
+      object-fit: contain;
+      background: #0b0b0d;
+    }
+
+    .uploaded-video-cover {
+      object-fit: cover;
+      background: #0b0b0d;
+    }
+    .media-empty {
+      display: grid;
+      gap: 14px;
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+    }
+    .media-empty .icon {
+      font-size: 2rem;
+      opacity: 0.8;
+    }
+    .media-empty p {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      line-height: 1.8;
+    }
+
+    .card-body {
+      padding: 0 18px 18px;
+      display: grid;
+      gap: 12px;
+      height: 100%;
+    }
+    .card-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .card-body p {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 0.95rem;
+    }
+    .media-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .media-btn {
+      flex: 1 1 180px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.25s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+    }
+    .media-btn:hover {
+      color: var(--gold);
+      border-color: var(--line-strong);
+      background: var(--gold-soft);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .service {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .service small {
+      display: inline-block;
+      font-family: var(--font-mono);
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      margin-bottom: 16px;
+    }
+    .service h3 {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .service p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .contact-wrap {
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: clamp(26px, 4vw, 48px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .contact-wrap .lead { margin: 0 auto 28px; }
+    .contact-mail {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3.1rem);
+      text-decoration: none;
+      color: var(--text);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 6px;
+      margin-bottom: 28px;
+    }
+    .contact-form {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+      text-align: left;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+    }
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    .field input,
+    .field textarea {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      color: var(--text);
+      outline: none;
+    }
+    .field input:focus,
+    .field textarea:focus { border-color: var(--line-strong); }
+    .field textarea { min-height: 130px; resize: vertical; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0 40px;
+    }
+    .footer-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-copy {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .socials {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .socials a {
+      text-decoration: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .socials a:hover { color: var(--gold); }
+
+    .admin-only { display: none !important; }
+    body.admin-mode .admin-only { display: inline-flex !important; }
+    body.admin-mode .admin-only-grid { display: flex !important; }
+
+    .editor-dock {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      max-width: calc(100vw - 40px);
+    }
+    .dock-btn {
+      border: 1px solid var(--line-strong);
+      background: rgba(18,18,22,0.92);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 12px 16px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transition: 0.25s ease;
+    }
+    .dock-btn:hover,
+    .dock-btn.active { color: var(--gold); }
+
+    [contenteditable="true"] {
+      outline: 1px dashed rgba(202,162,77,0.35);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(680px, 100%);
+      border: 1px solid var(--line-strong);
+      background: #111216;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .modal h3 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .modal .sub {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 22px;
+    }
+    .modal-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .modal-grid .field {
+      gap: 8px;
+    }
+    .modal-grid label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .modal-grid input,
+    .modal-grid textarea,
+    .modal-grid select {
+      width: 100%;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      color: var(--text);
+      outline: none;
+    }
+    .modal-grid textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    .picker-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .picker {
+      border: 1px dashed var(--line-strong);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      background: rgba(255,255,255,0.02);
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .picker:hover { background: var(--gold-soft); }
+    .picker strong {
+      display: block;
+      margin-bottom: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+    .picker span {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .file-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    input[type="file"] { display: none; }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about-grid,
+      .services-grid,
+      .form-row,
+      .picker-grid {
+        grid-template-columns: 1fr;
+      }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .card,
+      .card.wide { grid-column: auto; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .about-media-box { aspect-ratio: 16 / 10; }
+    }
+
+    @media (max-width: 720px) {
+      .container,
+      .nav-inner,
+      .footer-inner { width: min(100% - 24px, 1180px); }
+      .section { padding: 72px 0; }
+      .hero { min-height: auto; padding-top: 28px; }
+      .nav-links { display: none; }
+      .card { min-height: auto; }
+      .media-box { min-height: 220px; }
+      .contact-mail { word-break: break-word; }
+      .editor-dock { right: 12px; bottom: 12px; }
+    }
+  </style>
+</head>
+<body>
+<button onclick="enableAdminMode()" style="position:fixed; top:20px; right:20px; z-index:9999; padding:8px 14px; border:1px solid #c9a86a; background:#0b0b0d; color:#c9a86a; border-radius:8px; cursor:pointer;">
+  Admin
+</button>
+  <nav>
+    <div class="nav-inner">
+      <div class="logo" data-editable>Studio Myriam</div>
+      <div class="nav-links">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#about">À propos</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-topline" data-editable>Studio de création visuelle · Fondé en 2024</div>
+          <h1 class="hero-title">
+            <span data-editable>Créer.</span>
+            <em data-editable>Inspirer.</em>
+            <span data-editable>Marquer.</span>
+          </h1>
+          <p class="hero-text" data-editable>
+            Une direction artistique élégante pour la photographie, la vidéo et le design digital. Nous créons des univers visuels forts, cohérents et mémorables pour les marques qui veulent se distinguer.
+          </p>
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn btn-primary">Voir le portfolio</a>
+            <a href="#contact" class="btn">Discuter du projet</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong data-editable>48+</strong><span>Projets réalisés</span></div>
+            <div class="stat"><strong data-editable>12+</strong><span>Clients satisfaits</span></div>
+            <div class="stat"><strong data-editable>3</strong><span>Expertises réunies</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <div class="hero-media" id="heroMedia">
+            <div class="empty"><span>Choisissez une image ou une vidéo<br>pour mettre en avant votre univers</span></div>
+          </div>
+          <div class="hero-panel-card">
+            <small>Point fort</small>
+            <p data-editable>Un portfolio pensé pour vous laisser le choix : vous pouvez intégrer une photo ou une vidéo dans chaque projet, selon le format qui valorise le mieux votre travail.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-media">
+        <div class="about-media-box" id="aboutMediaBox">
+  <img src="https://i.ibb.co/xtj7RsLm/IMG-20260325-061845.jpg" 
+       alt="Myriam Mokdad" 
+       style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px;">
+</div>
+            <div class="placeholder"><span>Ajouter une photo d'équipe<br>ou un portrait studio</span></div>
+          </div>
+          <div class="media-actions admin-only-grid" style="margin-top:16px;">
+            <label class="media-btn" for="aboutImageInput">Choisir une photo</label>
+            <label class="media-btn" for="aboutVideoInput">Choisir une vidéo</label>
+          </div>
+          <input type="file" id="aboutImageInput" accept="image/*" onchange="loadSingleMedia(event, 'aboutMediaBox', 'image')">
+          <input type="file" id="aboutVideoInput" accept="video/*" onchange="loadSingleMedia(event, 'aboutMediaBox', 'video')">
+        </div>
+
+        <div class="about-copy">
+          <div class="eyebrow">À propos</div>
+          <h2 class="title">Une identité <em>créative</em> qui s'adapte à vos projets</h2>
+          <p data-editable>
+            Studio Myriam réunit sens esthétique, précision visuelle et exigence de marque. Le site a été repensé pour mieux présenter vos réalisations, rendre le contenu plus premium et vous laisser une vraie liberté dans le choix des médias.
+          </p>
+          <p data-editable>
+            Vous pouvez désormais insérer une photo ou une vidéo sur chaque carte du portfolio, modifier les titres facilement, et personnaliser les textes sans toucher au code principal.
+          </p>
+          <div class="tags">
+            <span class="tag">Photographie</span>
+            <span class="tag">Vidéographie</span>
+            <span class="tag">Direction artistique</span>
+            <span class="tag">Sites vitrines</span>
+            <span class="tag">Branding</span>
+            <span class="tag">UX / UI</span>
+          </div>
+          <div class="team-list">
+            <div class="team-item"><b>01</b><span data-editable>Direction artistique</span><span>Vision</span></div>
+            <div class="team-item"><b>02</b><span data-editable>Photographie & vidéo</span><span>Production</span></div>
+            <div class="team-item"><b>03</b><span data-editable>Web design & identité</span><span>Digital</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Portfolio</div>
+            <h2 class="title">Des projets pensés pour <em>impressionner</em></h2>
+            <p class="lead">Chaque carte peut recevoir au choix une image ou une vidéo. Utilisez le bouton “Modifier” pour ajuster le titre, la description et le type de projet.</p>
+          </div>
+          <div class="filters">
+            <button class="chip active" onclick="filterCards('all', this)">Tout</button>
+            <button class="chip" onclick="filterCards('photo', this)">Photo</button>
+            <button class="chip" onclick="filterCards('video', this)">Vidéo</button>
+            <button class="chip" onclick="filterCards('web', this)">Web</button>
+            <button class="chip" onclick="filterCards('brand', this)">Branding</button>
+          </div>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+          <article class="card wide" data-category="photo" data-index="1">
+            <div class="card-head">
+              <span class="badge" data-badge>Photo</span>
+              <button class="edit-card-btn admin-only" onclick="openCardEditor(this)">Modifier</button>
+            </div>
+            <div class="media-box" id="media-box-1">
+              <div class="media-empty"><div class="icon">📷</div><p>Ajoutez une image ou une vidéo<br>de campagne produit</p></div>
+            </div>
+            <div class="card-body">
+              <h3 data-title>Campagne Produit</h3>
+              <p data-description>Visuels premium pour mettre en valeur un produit, sa matière, ses détails et son univers de marque.</p>
+              <div class="media-actions admin-only-grid">
+                <label class="media-btn" for="image-input-1">Ajouter une photo</label>
+                <label class="media-btn" for="video-input-1">Ajouter une vidéo</label>
+              </div>
+            </div>
+            <input type="file" id="image-input-1" accept="image/*" onchange="attachMedia(event, 1, 'image')">
+            <input type="file" id="video-input-1" accept="video/*" onchange="attachMedia(event, 1, 'video')">
+          </article>
+
+          <article class="card" data-category="web" data-index="2">
+            <div class="card-head">
+              <span class="badge" data-badge>Web</span>
+              <button class="edit-card-btn admin-only" onclick="openCardEditor(this)">Modifier</button>
+            </div>
+            <div class="media-box" id="media-box-2">
+              <div class="media-empty"><div class="icon">🌐</div><p>Ajoutez un aperçu visuel<br>du site web</p></div>
+            </div>
+            <div class="card-body">
+              <h3 data-title>Site E-commerce</h3>
+              <p data-description>Une interface raffinée pensée pour la conversion, l'image de marque et l'expérience utilisateur.</p>
+              <div class="media-actions admin-only-grid">
+                <label class="media-btn" for="image-input-2">Ajouter une photo</label>
+                <label class="media-btn" for="video-input-2">Ajouter une vidéo</label>
+              </div>
+            </div>
+            <input type="file" id="image-input-2" accept="image/*" onchange="attachMedia(event, 2, 'image')">
+            <input type="file" id="video-input-2" accept="video/*" onchange="attachMedia(event, 2, 'video')">
+          </article>
+
+          <article class="card tall" data-category="photo" data-index="3">
+            <div class="card-head">
+              <span class="badge" data-badge>Photo</span>
+              <button class="edit-card-btn admin-only" onclick="openCardEditor(this)">Modifier</button>
+            </div>
+            <div class="media-box" id="media-box-3">
+              <div class="media-empty"><div class="icon">✨</div><p>Ajoutez un portrait<br>ou une série éditoriale</p></div>
+            </div>
+            <div class="card-body">
+              <h3 data-title>Portrait Corporate</h3>
+              <p data-description>Des portraits élégants pour valoriser une présence professionnelle, humaine et premium.</p>
+              <div class="media-actions admin-only-grid">
+                <label class="media-btn" for="image-input-3">Ajouter une photo</label>
+                <label class="media-btn" for="video-input-3">Ajouter une vidéo</label>
+              </div>
+            </div>
+            <input type="file" id="image-input-3" accept="image/*" onchange="attachMedia(event, 3, 'image')">
+            <input type="file" id="video-input-3" accept="video/*" onchange="attachMedia(event, 3, 'video')">
+          </article>
+
+          <article class="card wide" data-category="video" data-index="4">
+            <div class="card-head">
+              <span class="badge" data-badge>Vidéo</span>
+              <button class="edit-card-btn admin-only" onclick="openCardEditor(this)">Modifier</button>
+            </div>
+            <div class="media-box" id="media-box-4">
+              <div class="media-empty"><div class="icon">🎬</div><p>Ajoutez un spot publicitaire<br>ou un teaser vidéo</p></div>
+            </div>
+            <div class="card-body">
+              <h3 data-title>Spot Publicitaire</h3>
+              <p data-description>Un storytelling visuel rythmé pour les campagnes digitales, les lancements et les réseaux sociaux.</p>
+              <div class="media-actions admin-only-grid">
+                <label class="media-btn" for="image-input-4">Ajouter une photo</label>
+                <label class="media-btn" for="video-input-4">Ajouter une vidéo</label>
+              </div>
+            </div>
+            <input type="file" id="image-input-4" accept="image/*" onchange="attachMedia(event, 4, 'image')">
+            <input type="file" id="video-input-4" accept="video/*" onchange="attachMedia(event, 4, 'video')">
+          </article>
+
+          <article class="card" data-category="brand" data-index="5">
+            <div class="card-head">
+              <span class="badge" data-badge>Branding</span>
+              <button class="edit-card-btn admin-only" onclick="openCardEditor(this)">Modifier</button>
+            </div>
+            <div class="media-box" id="media-box-5">
+              <div class="media-empty"><div class="icon">✦</div><p>Ajoutez une identité visuelle<br>ou une planche créative</p></div>
+            </div>
+            <div class="card-body">
+              <h3 data-title>Identité de Marque</h3>
+              <p data-description>Création d'univers visuel cohérent avec palette, typographie, ton et éléments distinctifs.</p>
+              <div class="media-actions admin-only-grid">
+                <label class="media-btn" for="image-input-5">Ajouter une photo</label>
+                <label class="media-btn" for="video-input-5">Ajouter une vidéo</label>
+              </div>
+            </div>
+            <input type="file" id="image-input-5" accept="image/*" onchange="attachMedia(event, 5, 'image')">
+            <input type="file" id="video-input-5" accept="video/*" onchange="attachMedia(event, 5, 'video')">
+          </article>
+
+          <article class="card" data-category="video" data-index="6">
+            <div class="card-head">
+              <span class="badge" data-badge>Vidéo</span>
+              <button class="edit-card-btn admin-only" onclick="openCardEditor(this)">Modifier</button>
+            </div>
+            <div class="media-box" id="media-box-6">
+              <div class="media-empty"><div class="icon">🎞️</div><p>Ajoutez un motion design<br>ou une animation produit</p></div>
+            </div>
+            <div class="card-body">
+              <h3 data-title>Animation Produit</h3>
+              <p data-description>Mouvements fluides, détails soignés et montage dynamique pour présenter un service ou un objet.</p>
+              <div class="media-actions admin-only-grid">
+                <label class="media-btn" for="image-input-6">Ajouter une photo</label>
+                <label class="media-btn" for="video-input-6">Ajouter une vidéo</label>
+              </div>
+            </div>
+            <input type="file" id="image-input-6" accept="image/*" onchange="attachMedia(event, 6, 'image')">
+            <input type="file" id="video-input-6" accept="video/*" onchange="attachMedia(event, 6, 'video')">
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Services</div>
+            <h2 class="title">Une offre claire et <em>haut de gamme</em></h2>
+          </div>
+        </div>
+        <div class="services-grid">
+          <div class="service">
+            <small>01</small>
+            <h3 data-editable>Photographie publicitaire</h3>
+            <p data-editable>Des images conçues pour séduire, rassurer et faire monter la valeur perçue de votre marque.</p>
+          </div>
+          <div class="service">
+            <small>02</small>
+            <h3 data-editable>Production vidéo</h3>
+            <p data-editable>Reels, spots, teasers et contenus vidéo élégants adaptés au digital comme à la communication corporate.</p>
+          </div>
+          <div class="service">
+            <small>03</small>
+            <h3 data-editable>Création de sites web</h3>
+            <p data-editable>Des interfaces modernes, immersives et pensées pour présenter vos offres avec clarté et impact.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-wrap">
+          <div class="eyebrow" style="justify-content:center;">Contact</div>
+          <h2 class="title">Parlons de votre <em>prochain projet</em></h2>
+          <p class="lead" data-editable>Le formulaire est prêt, et l'interface a été simplifiée pour laisser la place à l'essentiel : votre univers, vos projets et vos médias.</p>
+          <a class="contact-mail" href="mailto:bonjour@studiomyriam.com" data-editable>bonjour@studiomyriam.com</a>
+
+          <form class="contact-form" onsubmit="handleFormSubmit(event)">
+            <div class="form-row">
+              <div class="field">
+                <label>Nom</label>
+                <input type="text" placeholder="Votre nom" />
+              </div>
+              <div class="field">
+                <label>Email</label>
+                <input type="email" placeholder="votre@email.com" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Service souhaité</label>
+              <input type="text" placeholder="Photo, vidéo, web, branding..." />
+            </div>
+            <div class="field">
+              <label>Votre message</label>
+              <textarea placeholder="Décrivez votre projet, vos besoins et l'univers recherché..."></textarea>
+            </div>
+            <div style="display:flex; justify-content:flex-start;">
+              <button class="btn btn-primary" type="submit">Envoyer le message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="logo" data-editable>Studio Myriam</div>
+      <div class="footer-copy" data-editable>© 2026 · Tous droits réservés</div>
+      <div class="socials">
+        <a href="#" data-editable>Instagram</a>
+        <a href="#" data-editable>Behance</a>
+        <a href="#" data-editable>LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="editor-dock admin-only-grid">
+  <button class="dock-btn" id="editModeBtn" onclick="toggleEditMode()">Activer l'édition texte</button>
+  
+  <!-- Nouveaux boutons simples pour Option B -->
+  <button class="dock-btn" onclick="addMediaByLink('heroMedia')">Hero : Coller lien média</button>
+  <button class="dock-btn" onclick="addMediaByLink('aboutMediaBox')">À propos : Coller lien média</button>
+  
+  <label class="dock-btn" for="heroImageInput">Hero photo (upload direct)</label>
+  <label class="dock-btn" for="heroVideoInput">Hero vidéo (upload direct)</label>
+</div>
+      <input type="file" id="heroImageInput" accept="image/*" onchange="loadSingleMedia(event, 'heroMedia', 'image')">
+  <input type="file" id="heroVideoInput" accept="video/*" onchange="loadSingleMedia(event, 'heroMedia', 'video')">
+
+  <div class="modal-backdrop" id="cardModal">
+    <div class="modal">
+      <h3>Modifier le projet</h3>
+      <div class="sub" id="modalSub">Carte sélectionnée</div>
+      <div class="modal-grid">
+        <div class="field">
+          <label>Titre du projet</label>
+          <input type="text" id="modalTitle" placeholder="Ex : Campagne beauté" />
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea id="modalDescription" placeholder="Décrivez le projet..."></textarea>
+        </div>
+        <div class="field">
+          <label>Catégorie</label>
+          <select id="modalCategory">
+            <option value="photo">Photo</option>
+            <option value="video">Vidéo</option>
+            <option value="web">Web</option>
+            <option value="brand">Branding</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Média à intégrer</label>
+          <div class="picker-grid">
+            <label class="picker" for="modalImageInput">
+              <strong>Choisir une photo</strong>
+              <span>Ajoutez un visuel fixe pour cette carte</span>
+            </label>
+            <label class="picker" for="modalVideoInput">
+              <strong>Choisir une vidéo</strong>
+              <span>Ajoutez un contenu vidéo à la place</span>
+            </label>
+          </div>
+          <div class="file-note" id="modalFileNote">Aucun fichier sélectionné.</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal()">Annuler</button>
+        <button class="btn btn-primary" onclick="saveCardEdits()">Enregistrer</button>
+      </div>
+      <input type="file" id="modalImageInput" accept="image/*" onchange="rememberModalFile(event, 'image')">
+      <input type="file" id="modalVideoInput" accept="video/*" onchange="rememberModalFile(event, 'video')">
+    </div>
+  </div>
+
+  <script>
+    let isAdminMode = false;
+
+    function applyAdminVisibility() {
+      document.querySelectorAll('.admin-only').forEach(el => {
+        el.style.display = isAdminMode ? 'inline-flex' : 'none';
+      });
+      document.querySelectorAll('.admin-only-grid').forEach(el => {
+        el.style.display = isAdminMode ? 'flex' : 'none';
+      });
+    }
+
+    function enableAdminMode() {
+      const password = prompt('Mot de passe admin :');
+      if (password === 'cmf2026') {
+        isAdminMode = true;
+        document.body.classList.add('admin-mode');
+        applyAdminVisibility();
+        alert('Mode admin activé');
+      } else if (password !== null) {
+        alert('Mot de passe incorrect');
+      }
+    }
+    const CLOUDINARY_CONFIG = {
+      cloudName: 'dz0weisdw',
+      uploadPreset: 'portfolio_upload'
+    };
+
+    const SUPABASE_CONFIG = {
+      url: 'https://hhhfwusghurfboazypcs.supabase.co',
+      anonKey: 'sb_publishable_ULGsOc0XprPQf59rqN0oVw_6ed-d3Sw',
+      table: 'portfolio_media'
+    };
+
+    const supabaseClient = window.supabase
+      ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
+      : null;
+
+    let editMode = false;
+    let currentCard = null;
+    let pendingModalFile = null;
+    let pendingModalType = null;
+
+    function triggerFile(inputId) {
+      const input = document.getElementById(inputId);
+      if (input) input.click();
+    }
+
+    function renderMedia(container, source, type) {
+      if (type === 'video') {
+        container.innerHTML = `<video src="${source}" autoplay muted loop playsinline controls class="uploaded-video-cover"></video>`;
+      } else {
+        container.innerHTML = `<img src="${source}" alt="Aperçu média" class="uploaded-image-contain">`;
+      }
+    }
+
+    async function uploadToCloudinary(file) {
+      if (!CLOUDINARY_CONFIG.cloudName || !CLOUDINARY_CONFIG.uploadPreset || CLOUDINARY_CONFIG.cloudName.includes('REMPLACE') || CLOUDINARY_CONFIG.uploadPreset.includes('REMPLACE')) {
+        throw new Error('Configuration Cloudinary incomplète.');
+      }
+
+      const endpoint = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/auto/upload`;
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
+      formData.append('folder', 'portfolio');
+
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: formData
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        const message = data?.error?.message || 'Erreur Cloudinary';
+        throw new Error(message);
+      }
+
+      if (!data.secure_url) {
+        throw new Error('Aucune URL retournée par Cloudinary.');
+      }
+
+      return data;
+    }
+
+    function setLoadingState(container, label = 'Upload en cours...') {
+      container.innerHTML = `<div class="media-empty"><div class="icon">⏳</div><p>${label}</p></div>`;
+    }
+
+    function setErrorState(container, message) {
+      container.innerHTML = `<div class="media-empty"><div class="icon">⚠️</div><p>${message}</p></div>`;
+    }
+
+    async function saveMedia(index, url, type) {
+      const key = `media-box-${index}`;
+      const data = JSON.parse(localStorage.getItem('portfolioMedia') || '{}');
+      data[index] = { url, type };
+      localStorage.setItem('portfolioMedia', JSON.stringify(data));
+
+      if (!supabaseClient) return;
+      const { error } = await supabaseClient
+        .from(SUPABASE_CONFIG.table)
+        .upsert({ slot_key: key, media_url: url, media_type: type }, { onConflict: 'slot_key' });
+
+      if (error) {
+        console.error('Supabase saveMedia error:', error);
+      }
+    }
+
+    async function loadSavedMedia() {
+      let remoteLoaded = false;
+
+      if (supabaseClient) {
+        const { data, error } = await supabaseClient
+          .from(SUPABASE_CONFIG.table)
+          .select('slot_key, media_url, media_type');
+
+        if (!error && Array.isArray(data) && data.length) {
+          data.forEach(item => {
+            if (!item?.slot_key || !item?.media_url) return;
+            const box = document.getElementById(item.slot_key);
+            if (box) renderMedia(box, item.media_url, item.media_type || 'image');
+          });
+          remoteLoaded = true;
+        } else if (error) {
+          console.error('Supabase loadSavedMedia error:', error);
+        }
+      }
+
+      if (remoteLoaded) return;
+
+      const data = JSON.parse(localStorage.getItem('portfolioMedia') || '{}');
+      Object.keys(data).forEach(index => {
+        const item = data[index];
+        const box = document.getElementById(`media-box-${index}`);
+        if (box && item?.url) {
+          renderMedia(box, item.url, item.type || 'image');
+        }
+      });
+    }
+
+    async function saveSingleMedia(key, url, type) {
+      const data = JSON.parse(localStorage.getItem('portfolioSingleMedia') || '{}');
+      data[key] = { url, type };
+      localStorage.setItem('portfolioSingleMedia', JSON.stringify(data));
+
+      if (!supabaseClient) return;
+      const { error } = await supabaseClient
+        .from(SUPABASE_CONFIG.table)
+        .upsert({ slot_key: key, media_url: url, media_type: type }, { onConflict: 'slot_key' });
+
+      if (error) {
+        console.error('Supabase saveSingleMedia error:', error);
+      }
+    }
+
+    async function loadSavedSingleMedia() {
+      let remoteLoaded = false;
+
+      if (supabaseClient) {
+        const { data, error } = await supabaseClient
+          .from(SUPABASE_CONFIG.table)
+          .select('slot_key, media_url, media_type')
+          .in('slot_key', ['heroMedia', 'aboutMediaBox']);
+
+        if (!error && Array.isArray(data) && data.length) {
+          data.forEach(item => {
+            if (!item?.slot_key || !item?.media_url) return;
+            const container = document.getElementById(item.slot_key);
+            if (container) renderMedia(container, item.media_url, item.media_type || 'image');
+          });
+          remoteLoaded = true;
+        } else if (error) {
+          console.error('Supabase loadSavedSingleMedia error:', error);
+        }
+      }
+
+      if (remoteLoaded) return;
+
+      const data = JSON.parse(localStorage.getItem('portfolioSingleMedia') || '{}');
+      Object.keys(data).forEach(key => {
+        const item = data[key];
+        const container = document.getElementById(key);
+        if (container && item?.url) {
+          renderMedia(container, item.url, item.type || 'image');
+        }
+      });
+    }
+
+    async function loadSingleMedia(event, targetId, forcedType) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const container = document.getElementById(targetId);
+      if (!container) return;
+
+      const mediaType = forcedType || (file.type.startsWith('video/') ? 'video' : 'image');
+      setLoadingState(container, 'Upload Cloudinary en cours...');
+
+      try {
+        const uploaded = await uploadToCloudinary(file);
+        renderMedia(container, uploaded.secure_url, mediaType);
+        await saveSingleMedia(targetId, uploaded.secure_url, mediaType);
+        console.log('Cloudinary upload OK:', uploaded.secure_url);
+      } catch (error) {
+        console.error('Cloudinary upload error:', error);
+        setErrorState(container, `Upload impossible : ${error.message}`);
+      }
+
+      event.target.value = '';
+    }
+
+    function chooseMedia(index, type) {
+      triggerFile(`${type}-input-${index}`);
+    }
+
+    async function attachMedia(event, index, type) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const box = document.getElementById(`media-box-${index}`);
+      if (!box) return;
+
+      setLoadingState(box, 'Upload Cloudinary en cours...');
+
+      try {
+        const uploaded = await uploadToCloudinary(file);
+        renderMedia(box, uploaded.secure_url, type);
+        await saveMedia(index, uploaded.secure_url, type);
+        console.log('Cloudinary upload OK:', uploaded.secure_url);
+      } catch (error) {
+        console.error('Cloudinary upload error:', error);
+        setErrorState(box, `Upload impossible : ${error.message}`);
+      }
+
+      event.target.value = '';
+    }
+
+    function toggleEditMode() {
+      if (!isAdminMode) return;
+      editMode = !editMode;
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        el.setAttribute('contenteditable', editMode ? 'true' : 'false');
+      });
+      const btn = document.getElementById('editModeBtn');
+      btn.classList.toggle('active', editMode);
+      btn.textContent = editMode ? 'Désactiver l\'édition texte' : 'Activer l\'édition texte';
+    }
+
+    function filterCards(category, button) {
+      document.querySelectorAll('.chip').forEach(chip => chip.classList.remove('active'));
+      if (button) button.classList.add('active');
+
+      document.querySelectorAll('.card').forEach(card => {
+        const match = category === 'all' || card.dataset.category === category;
+        card.style.display = match ? '' : 'none';
+      });
+    }
+
+    function openCardEditor(button) {
+      if (!isAdminMode) return;
+      currentCard = button.closest('.card');
+      if (!currentCard) return;
+
+      document.getElementById('modalTitle').value = currentCard.querySelector('[data-title]').textContent.trim();
+      document.getElementById('modalDescription').value = currentCard.querySelector('[data-description]').textContent.trim();
+      document.getElementById('modalCategory').value = currentCard.dataset.category || 'photo';
+      document.getElementById('modalSub').textContent = `Carte #${currentCard.dataset.index || ''}`;
+      document.getElementById('modalFileNote').textContent = 'Aucun fichier sélectionné.';
+      pendingModalFile = null;
+      pendingModalType = null;
+      document.getElementById('cardModal').classList.add('open');
+    }
+
+    function rememberModalFile(event, type) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      pendingModalFile = file;
+      pendingModalType = type;
+      document.getElementById('modalFileNote').textContent = `Fichier prêt : ${file.name} (${type === 'video' ? 'vidéo' : 'photo'})`;
+    }
+
+    function closeModal() {
+      document.getElementById('cardModal').classList.remove('open');
+      currentCard = null;
+      pendingModalFile = null;
+      pendingModalType = null;
+    }
+
+    async function saveCardEdits() {
+      if (!currentCard) return;
+
+      const title = document.getElementById('modalTitle').value.trim() || 'Projet';
+      const description = document.getElementById('modalDescription').value.trim() || 'Description du projet.';
+      const category = document.getElementById('modalCategory').value;
+      const labels = {
+        photo: 'Photo',
+        video: 'Vidéo',
+        web: 'Web',
+        brand: 'Branding'
+      };
+
+      currentCard.querySelector('[data-title]').textContent = title;
+      currentCard.querySelector('[data-description]').textContent = description;
+      currentCard.querySelector('[data-badge]').textContent = labels[category] || category;
+      currentCard.dataset.category = category;
+
+      if (pendingModalFile && pendingModalType) {
+        const box = currentCard.querySelector('.media-box');
+        setLoadingState(box, 'Upload Cloudinary en cours...');
+
+        try {
+          const uploaded = await uploadToCloudinary(pendingModalFile);
+          renderMedia(box, uploaded.secure_url, pendingModalType);
+          await saveMedia(currentCard.dataset.index, uploaded.secure_url, pendingModalType);
+          console.log('Cloudinary upload OK:', uploaded.secure_url);
+        } catch (error) {
+          console.error('Cloudinary upload error:', error);
+          setErrorState(box, `Upload impossible : ${error.message}`);
+          return;
+        }
+      }
+
+      closeModal();
+    }
+
+    document.querySelectorAll('[data-editable]').forEach(el => el.setAttribute('contenteditable', 'false'));
+    applyAdminVisibility();
+
+    function toggleEditMode() {
+      if (!isAdminMode) {
+        alert('Active d\'abord le mode admin.');
+        return;
+      }
+      editMode = !editMode;
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        el.setAttribute('contenteditable', editMode ? 'true' : 'false');
+      });
+      const btn = document.getElementById('editModeBtn');
+      if (btn) {
+        btn.classList.toggle('active', editMode);
+        btn.textContent = editMode ? 'Désactiver l\'édition texte' : 'Activer l\'édition texte';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadSavedMedia();
+      await loadSavedSingleMedia();
+    });
+
+    document.getElementById('cardModal').addEventListener('click', (e) => {
+      if (e.target.id === 'cardModal') closeModal();
+    });
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const btn = event.target.querySelector('button[type="submit"]');
+      const original = btn.textContent;
+      btn.textContent = 'Message envoyé';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.disabled = false;
+        event.target.reset();
+      }, 2200);
+    }
+    // === OPTION B : Coller un lien direct ImgBB ou Vimeo ===
+function addMediaByLink(targetId) {
+  if (!isAdminMode) {
+    alert("Active d'abord le mode Admin");
+    return;
+  }
+
+  const link = prompt("Colle ici le lien direct de ton image ou vidéo (ImgBB ou Vimeo) :");
+  if (!link || link.trim() === "") return;
+
+  const container = document.getElementById(targetId);
+  if (!container) return;
+
+  // Détecte si c'est une vidéo (Vimeo ou mp4 direct)
+  const isVideo = link.includes("vimeo.com") || link.includes(".mp4") || link.endsWith(".mov");
+
+  if (isVideo) {
+    // Pour Vimeo : on peut utiliser l'iframe embed si c'est un lien vimeo
+    if (link.includes("vimeo.com")) {
+      const vimeoId = link.split("/").pop();
+      container.innerHTML = `
+        <iframe src="https://player.vimeo.com/video/${vimeoId}" 
+                width="100%" height="100%" frameborder="0" 
+                allow="autoplay; fullscreen; picture-in-picture" allowfullscreen
+                style="aspect-ratio: 16/9;"></iframe>`;
+    } else {
+      // Vidéo mp4 directe
+      container.innerHTML = `<video src="${link}" autoplay muted loop playsinline controls class="uploaded-video-cover"></video>`;
+    }
+  } else {
+    // Image normale
+    container.innerHTML = `<img src="${link}" alt="Média" class="uploaded-image-contain">`;
+  }
+
+  // Sauvegarde locale (pour que ça reste après rechargement)
+  saveSingleMedia(targetId, link, isVideo ? 'video' : 'image');
+  alert("Média ajouté avec succès !");
+}
+    
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</body>
+</html>
